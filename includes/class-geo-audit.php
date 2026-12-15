@@ -114,7 +114,8 @@ class GEO_Audit {
 		$answer_signals  = array( 'is a', 'are', 'means', 'defined as', 'in summary', 'the best', 'because', 'how to', 'key takeaway' );
 		$has_bluf_signal = false;
 		foreach ( $answer_signals as $signal ) {
-			if ( stripos( $first_150_words, $signal ) !== false ) {
+			// Whole-word match: "are" must not match inside "care" or "share".
+			if ( preg_match( '/\b' . preg_quote( $signal, '/' ) . '\b/iu', $first_150_words ) ) {
 				$has_bluf_signal = true;
 				break;
 			}

@@ -118,7 +118,7 @@ $recent_posts = array_slice( $recent_posts, 0, 15 );
 		<div class="card naso-card">
 			<h2><span class="dashicons dashicons-search"></span> <?php esc_html_e( 'Quick GEO Content Audit', 'nexura-ai-search-optimizer' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Test any post or page against Princeton University Generative Engine Optimization criteria (BLUF score, fact density, schema, and fluff index).', 'nexura-ai-search-optimizer' ); ?>
+				<?php esc_html_e( 'Test any post or page against Generative Engine Optimization criteria (BLUF score, fact density, schema, and fluff index).', 'nexura-ai-search-optimizer' ); ?>
 			</p>
 
 			<div class="naso-audit-inline-form">
@@ -176,6 +176,7 @@ $recent_posts = array_slice( $recent_posts, 0, 15 );
 		<!-- 2026 AI Crawler, WAF & IndexNow Health Check -->
 		<?php
 		$has_physical_robots = file_exists( ABSPATH . 'robots.txt' );
+		$has_physical_llms   = file_exists( ABSPATH . 'llms.txt' );
 		$is_blog_public      = ( '0' !== (string) get_option( 'blog_public', '1' ) );
 		$is_cloudflare       = ! empty( $_SERVER['HTTP_CF_RAY'] ) || ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] );
 		$indexnow_active     = (bool) Settings::get( 'indexnow_enabled', 1 );
@@ -197,6 +198,11 @@ $recent_posts = array_slice( $recent_posts, 0, 15 );
 						<span style="color:#dba617; font-weight:700;">⚠</span> <strong><?php esc_html_e( 'Physical robots.txt Detected:', 'nexura-ai-search-optimizer' ); ?></strong> <?php esc_html_e( 'A static robots.txt file in your root folder may override WordPress virtual AI directives.', 'nexura-ai-search-optimizer' ); ?>
 					<?php endif; ?>
 				</li>
+				<?php if ( $has_physical_llms ) : ?>
+					<li style="margin-bottom: 8px;">
+						<span style="color:#dba617; font-weight:700;">⚠</span> <strong><?php esc_html_e( 'Static llms.txt Detected:', 'nexura-ai-search-optimizer' ); ?></strong> <?php esc_html_e( 'A physical llms.txt file in your root folder (often written by Yoast SEO, AIOSEO or another llms.txt plugin) is served instead of the Nexura version. Turn off the other generator or delete that file.', 'nexura-ai-search-optimizer' ); ?>
+					</li>
+				<?php endif; ?>
 				<li style="margin-bottom: 8px;">
 					<?php if ( $indexnow_active ) : ?>
 						<span style="color:#00a32a; font-weight:700;">✓</span> <strong><?php esc_html_e( 'IndexNow Protocol:', 'nexura-ai-search-optimizer' ); ?></strong> <?php esc_html_e( 'Active for Bing, Copilot & ChatGPT Search.', 'nexura-ai-search-optimizer' ); ?>
@@ -231,8 +237,8 @@ $recent_posts = array_slice( $recent_posts, 0, 15 );
 			<div class="card naso-card naso-pro-highlight-card">
 				<h3><?php esc_html_e( 'Unlock Nexura Pro', 'nexura-ai-search-optimizer' ); ?></h3>
 				<ul class="naso-feature-list">
-					<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Bulk Scan 500+ Posts at once', 'nexura-ai-search-optimizer' ); ?></li>
-					<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Scheduled Weekly AI Audits', 'nexura-ai-search-optimizer' ); ?></li>
+					<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( '1-Click AI Rewrites with your own API key', 'nexura-ai-search-optimizer' ); ?></li>
+					<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Scheduled Weekly AI Audits & Email Alerts', 'nexura-ai-search-optimizer' ); ?></li>
 					<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'WooCommerce AI Product Schema', 'nexura-ai-search-optimizer' ); ?></li>
 					<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Live AI Crawler Hit Tracker', 'nexura-ai-search-optimizer' ); ?></li>
 				</ul>

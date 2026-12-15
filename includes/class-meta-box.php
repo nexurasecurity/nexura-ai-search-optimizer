@@ -97,7 +97,6 @@ class Meta_Box {
 					<div>
 						<h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 600; color: #1d2327;">
 							<?php esc_html_e( 'Manually Excluded from AI Search & GEO Audits', 'nexura-ai-search-optimizer' ); ?>
-							<span class="naso-badge" style="background:#2271b1; color:#fff; font-size:10px; padding:2px 6px; border-radius:3px; margin-left:6px;"><?php esc_html_e( 'PRO', 'nexura-ai-search-optimizer' ); ?></span>
 						</h4>
 						<p style="margin: 0 0 10px 0; font-size: 13px; color: #50575e; line-height: 1.5;">
 							<?php esc_html_e( 'You have explicitly excluded this content from /llms.txt, AI crawlers (ChatGPT Search, Perplexity, Claude), and GEO audits.', 'nexura-ai-search-optimizer' ); ?>
@@ -200,7 +199,7 @@ class Meta_Box {
 						</p>
 					<?php else : ?>
 						<p style="margin: 0; color: #646970; font-style: italic;">
-							<?php esc_html_e( 'Click "Run GEO Scan" above to evaluate this content against Princeton University citation metrics.', 'nexura-ai-search-optimizer' ); ?>
+							<?php esc_html_e( 'Click "Run GEO Scan" above to evaluate this content against GEO citation criteria.', 'nexura-ai-search-optimizer' ); ?>
 						</p>
 					<?php endif; ?>
 				</div>
@@ -263,7 +262,7 @@ class Meta_Box {
 			true
 		);
 
-		$is_pro      = ( function_exists( 'naso_fs' ) && is_object( naso_fs() ) && naso_fs()->can_use_premium_code() );
+		$is_pro      = Settings::is_pro();
 		$has_pro_ai  = ( $is_pro && class_exists( '\NexuraAISearchPro\AI_Agent' ) && \NexuraAISearchPro\AI_Agent::is_configured() );
 		$upgrade_url = ( function_exists( 'naso_fs' ) && is_object( naso_fs() ) ) ? naso_fs()->get_upgrade_url() : admin_url( 'admin.php?page=nexura-ai-search-upgrade' );
 

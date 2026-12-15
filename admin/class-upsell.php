@@ -82,7 +82,7 @@ class Upsell {
 		<div class="notice notice-info is-dismissible naso-upsell-banner" id="naso-upsell-notice">
 			<p>
 				<strong><?php esc_html_e( 'Level Up Your Generative Engine Optimization with Nexura Pro:', 'nexura-ai-search-optimizer' ); ?></strong>
-				<?php esc_html_e( 'Unlock 1-Click Bulk GEO Scanning, Automated Weekly Audits, WooCommerce Product Optimization, and Real-time AI Crawler Analytics.', 'nexura-ai-search-optimizer' ); ?>
+				<?php esc_html_e( 'Add 1-Click AI Rewrites (bring your own key), Automated Weekly Audits, WooCommerce Product Optimization and AI Crawler Analytics.', 'nexura-ai-search-optimizer' ); ?>
 				<a href="<?php echo esc_url( self::get_upgrade_url() ); ?>" class="button button-primary" style="margin-left: 10px;">
 					<?php esc_html_e( 'View Pro Features & Pricing &rarr;', 'nexura-ai-search-optimizer' ); ?>
 				</a>

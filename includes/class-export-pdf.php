@@ -50,6 +50,9 @@ class Export_PDF {
 			if ( ! $post_id ) {
 				wp_die( esc_html__( 'Missing post ID.', 'nexura-ai-search-optimizer' ) );
 			}
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				wp_die( esc_html__( 'Unauthorized access.', 'nexura-ai-search-optimizer' ), 403 );
+			}
 			$this->render_single_report( $post_id );
 		}
 		exit;
@@ -393,7 +396,7 @@ class Export_PDF {
 			</div>
 
 			<!-- Breakdown Criteria Table -->
-			<div class="section-title"><?php esc_html_e( 'Princeton University GEO Citation Criteria Evaluation', 'nexura-ai-search-optimizer' ); ?></div>
+			<div class="section-title"><?php esc_html_e( 'GEO Citation Criteria Evaluation', 'nexura-ai-search-optimizer' ); ?></div>
 			<table class="breakdown-table">
 				<thead>
 					<tr>
@@ -459,6 +462,11 @@ class Export_PDF {
 	 * @return void
 	 */
 	private function render_bulk_report() {
+		// Bulk reports are a Pro module; the free build does not ship the class.
+		if ( ! Settings::is_pro() || ! class_exists( '\NexuraAISearchPro\Bulk_Audit' ) ) {
+			wp_die( esc_html__( 'Bulk PDF reports are available in Nexura Pro.', 'nexura-ai-search-optimizer' ), 403 );
+		}
+
 		$results = \NexuraAISearchPro\Bulk_Audit::get_stored_results();
 		if ( empty( $results ) ) {
 			wp_die( esc_html__( 'No bulk scan results found to export. Please run a scan first.', 'nexura-ai-search-optimizer' ) );

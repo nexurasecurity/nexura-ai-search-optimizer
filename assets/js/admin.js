@@ -609,9 +609,10 @@
 
 		// Helper to sync live WordPress editor, Meta Box, Audit Tab, and List Table after AI Rewrite is applied
 		function syncPostAfterAiApply(postId, data, htmlContent) {
-			var score = data.new_score || (data.audit && data.audit.score) || 88;
-			var rating = data.new_rating || (data.audit && data.audit.rating) || 'Optimal for AI Engine Citations';
-			var badgeClass = data.new_badge || (data.audit && data.audit.badge_class) || 'naso-badge-success';
+			// Real score only: a score of 0 is valid, and no audit means nothing to show.
+			var score = (data.new_score !== null && data.new_score !== undefined) ? data.new_score : ((data.audit && data.audit.score !== undefined) ? data.audit.score : null);
+			var rating = data.new_rating || (data.audit && data.audit.rating) || '';
+			var badgeClass = data.new_badge || (data.audit && data.audit.badge_class) || 'naso-badge-warning';
 			var recs = (data.audit && data.audit.recommendations) ? data.audit.recommendations : [];
 
 			// 1. Update live WordPress editor on post.php so clicking "Update" does not overwrite AI content
@@ -636,14 +637,14 @@
 
 			// 2. Update List Table cell if visible
 			var $cell = $('.naso-table-cell[data-post-id="' + postId + '"]');
-			if ($cell.length) {
+			if ($cell.length && score !== null) {
 				$cell.find('.naso-badge').attr('class', 'naso-badge ' + badgeClass).text(score + ' / 100');
 				$cell.addClass('naso-table-cell-highlight');
 			}
 
 			// 3. Update Post Edit Meta Box if visible
 			var $mbContainer = $('.naso-metabox-container[data-post-id="' + postId + '"]');
-			if ($mbContainer.length) {
+			if ($mbContainer.length && score !== null) {
 				var scoreColor = (score >= 80) ? '#00a32a' : ((score >= 50) ? '#dba617' : '#d63638');
 				$mbContainer.find('.naso-mb-score').text(score).css('color', scoreColor);
 				$mbContainer.find('.naso-mb-header h4').text(rating);
@@ -681,7 +682,7 @@
 
 			var origHtml = $btn.html();
 			$btn.prop('disabled', true).html('<span class="spinner is-active" style="float:none; margin:0 4px 0 0; vertical-align:middle;"></span> AI Agent is Rewriting...');
-			$status.html('<div class="notice notice-info inline" style="margin:0 0 12px 0; padding:10px;"><span class="spinner is-active" style="float:none; margin:0 4px 0 0; vertical-align:middle;"></span> Connecting to your AI Model. Restructuring with Princeton GEO benchmarks (BLUF, data density, schema)...</div>');
+			$status.html('<div class="notice notice-info inline" style="margin:0 0 12px 0; padding:10px;"><span class="spinner is-active" style="float:none; margin:0 4px 0 0; vertical-align:middle;"></span> Connecting to your AI model and restructuring for AI citations (answer-first summary, clear headings, lists). Long posts can take 1&ndash;2 minutes...</div>');
 
 			$.post(nasoAdminData.ajaxUrl, {
 				action: 'naso_pro_run_ai_fix',
@@ -697,7 +698,7 @@
 					$rewrittenWrapper.slideDown(200);
 
 					if (data.applied) {
-						$status.html('<div class="notice notice-success inline" style="margin:0 0 12px 0; padding:10px;"><strong>✅ Success!</strong> Content rewritten & updated in your post. New Score: <strong>' + (data.new_score || 88) + '/100</strong> (' + escapeHtml(data.new_rating || 'Optimal for AI') + ')</div>');
+						$status.html('<div class="notice notice-success inline" style="margin:0 0 12px 0; padding:10px;"><strong>✅ Success!</strong> Content rewritten & updated in your post.' + ((data.new_score !== null && data.new_score !== undefined) ? ' New Score: <strong>' + parseInt(data.new_score, 10) + '/100</strong>' + (data.new_rating ? ' (' + escapeHtml(data.new_rating) + ')' : '') : '') + '</div>');
 						$btn.hide();
 						$applyBtn.show().text('✅ Updated Successfully').prop('disabled', true);
 						syncPostAfterAiApply(postId, data, data.rewritten_content);
@@ -750,33 +751,48 @@
 		});
 
 		// 14. Pro AI Agent Settings Page Helpers
+		// Model IDs verified December 2026. Older IDs (gpt-4o, claude-3.x, gemini-1.5/2.0/2.5)
+		// are retired or being shut down by their providers and are migrated automatically.
 		var providerModels = {
 			openai: [
-				{ id: 'gpt-4o-mini', name: 'GPT-4o Mini (Fast & Cost-Effective - Recommended)' },
-				{ id: 'gpt-4.1-mini', name: 'GPT-4.1 Mini (Latest Fast Reasoning)' },
-				{ id: 'gpt-4.1', name: 'GPT-4.1 (Flagship Authoritative)' },
-				{ id: 'gpt-4o', name: 'GPT-4o (Multimodal Flagship)' }
+				{ id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol (Best balance - Recommended)' },
+				{ id: 'gpt-6-luna', name: 'GPT-6 Luna (Fastest & lowest cost)' },
+				{ id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra (Flagship quality)' }
 			],
 			claude: [
-				{ id: 'claude-sonnet-4-20250514', name: 'Claude Sonnet 4 (Highest Writing Intelligence - Recommended)' },
-				{ id: 'claude-3-7-sonnet-latest', name: 'Claude 3.7 Sonnet (Extended Reasoning)' },
-				{ id: 'claude-3-5-sonnet-latest', name: 'Claude 3.5 Sonnet' },
-				{ id: 'claude-3-5-haiku-latest', name: 'Claude 3.5 Haiku (Lightning Fast)' }
+				{ id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5 (Best writing per dollar - Recommended)' },
+				{ id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5 (Fastest & lowest cost)' },
+				{ id: 'claude-opus-5-5', name: 'Claude Opus 5.5 (Highest quality)' }
 			],
 			gemini: [
-				{ id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash (Ultra Fast & Free Tier - Recommended)' },
-				{ id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro (Deep Reasoning & Context)' },
-				{ id: 'gemini-2.0-flash', name: 'Gemini 2.0 Flash (Fast & Reliable)' }
+				{ id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash (Fast - Recommended)' },
+				{ id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite (Lowest cost)' },
+				{ id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro Preview (Deep reasoning)' }
 			]
+		};
+
+		var legacyModelMap = {
+			'gpt-4o-mini': 'gpt-6-luna',
+			'gpt-4.1-mini': 'gpt-6-luna',
+			'gpt-4.1': 'gpt-6.2-sol',
+			'gpt-4o': 'gpt-6.2-sol',
+			'claude-sonnet-4-20250514': 'claude-sonnet-5-5',
+			'claude-3-7-sonnet-latest': 'claude-sonnet-5-5',
+			'claude-3-5-sonnet-latest': 'claude-sonnet-5-5',
+			'claude-3-5-haiku-latest': 'claude-haiku-5-5',
+			'gemini-1.5-flash': 'gemini-3.8-flash',
+			'gemini-1.5-pro': 'gemini-3.1-pro-preview',
+			'gemini-2.0-flash': 'gemini-3.8-flash',
+			'gemini-2.5-flash': 'gemini-3.8-flash',
+			'gemini-2.5-pro': 'gemini-3.1-pro-preview'
 		};
 
 		function populateAiModels(provider, selectedModel) {
 			var $select = $('#naso_ai_model');
 			if (!$select.length) return;
 
-			// Auto-upgrade legacy retired Gemini 1.5 model IDs in UI
-			if (selectedModel === 'gemini-1.5-flash') selectedModel = 'gemini-2.5-flash';
-			if (selectedModel === 'gemini-1.5-pro') selectedModel = 'gemini-2.5-pro';
+			// Auto-upgrade retired model IDs in the UI.
+			if (legacyModelMap[selectedModel]) selectedModel = legacyModelMap[selectedModel];
 
 			$select.empty();
 			var models = providerModels[provider] || providerModels.openai;

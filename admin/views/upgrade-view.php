@@ -19,7 +19,7 @@ $naso_upgrade_url = Upsell::get_upgrade_url();
 		<span class="dashicons dashicons-superhero-alt" style="font-size: 52px; width: 52px; height: 52px; color: #2271b1;"></span>
 		<h1 style="font-size: 28px; margin: 15px 0 10px 0;"><?php esc_html_e( 'Supercharge Your AI Search Presence with Nexura Pro', 'nexura-ai-search-optimizer' ); ?></h1>
 		<p style="font-size: 16px; color: #50575e; max-width: 720px; margin: 0 auto 25px auto;">
-			<?php esc_html_e( 'While the Free version gives you essential /llms.txt and single-post scanning, Nexura Pro provides automated enterprise-grade Generative Engine Optimization.', 'nexura-ai-search-optimizer' ); ?>
+			<?php esc_html_e( 'The free version covers /llms.txt, Markdown, AI crawler rules and GEO scanning. Nexura Pro adds the automation: AI rewrites, scheduled audits, reports and AI traffic analytics.', 'nexura-ai-search-optimizer' ); ?>
 		</p>
 		<a href="<?php echo esc_url( $naso_upgrade_url ); ?>" class="button button-primary button-hero">
 			<?php esc_html_e( 'Upgrade to Nexura Pro Now &rarr;', 'nexura-ai-search-optimizer' ); ?>
@@ -53,18 +53,18 @@ $naso_upgrade_url = Upsell::get_upgrade_url();
 					<td style="text-align: center; background: #f0f6fc;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span></td>
 				</tr>
 				<tr>
-					<td style="padding: 12px 20px;"><strong><?php esc_html_e( 'Single-Post On-Page GEO Audit', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Princeton-backed BLUF, stats density, and fluff analysis', 'nexura-ai-search-optimizer' ); ?></span></td>
+					<td style="padding: 12px 20px;"><strong><?php esc_html_e( 'Single-Post On-Page GEO Audit', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Research-based BLUF, stats density, and fluff analysis', 'nexura-ai-search-optimizer' ); ?></span></td>
 					<td style="text-align: center;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span></td>
 					<td style="text-align: center; background: #f0f6fc;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span></td>
 				</tr>
 				<tr>
-					<td style="padding: 12px 20px;"><strong><?php esc_html_e( '1-Click Automated AI Content Rewriter (BYOK)', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Direct integration with OpenAI (GPT-4o), Anthropic (Claude 3.5), & Google (Gemini) at wholesale rates', 'nexura-ai-search-optimizer' ); ?></span></td>
+					<td style="padding: 12px 20px;"><strong><?php esc_html_e( '1-Click Automated AI Content Rewriter (BYOK)', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Use your own OpenAI, Anthropic Claude or Google Gemini API key and pay the provider directly', 'nexura-ai-search-optimizer' ); ?></span></td>
 					<td style="text-align: center;"><span class="dashicons dashicons-minus" style="color: #8c8f94;"></span></td>
 					<td style="text-align: center; background: #f0f6fc;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span> <strong><?php esc_html_e( 'Included', 'nexura-ai-search-optimizer' ); ?></strong></td>
 				</tr>
 				<tr>
-					<td style="padding: 12px 20px;"><strong><?php esc_html_e( 'Bulk 1-Click Library Scanning', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Batch scan hundreds of posts with progress tracking and scores table', 'nexura-ai-search-optimizer' ); ?></span></td>
-					<td style="text-align: center;"><span class="dashicons dashicons-minus" style="color: #8c8f94;"></span></td>
+					<td style="padding: 12px 20px;"><strong><?php esc_html_e( 'Batch GEO Scanning', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Scan unscanned posts from the content lists; Pro adds a site-wide results table', 'nexura-ai-search-optimizer' ); ?></span></td>
+					<td style="text-align: center;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span></td>
 					<td style="text-align: center; background: #f0f6fc;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span> <strong><?php esc_html_e( 'Included', 'nexura-ai-search-optimizer' ); ?></strong></td>
 				</tr>
 				<tr>
@@ -74,7 +74,7 @@ $naso_upgrade_url = Upsell::get_upgrade_url();
 				</tr>
 				<tr>
 					<td style="padding: 12px 20px;"><strong><?php esc_html_e( 'Export PDF & CSV Audit Reports', 'nexura-ai-search-optimizer' ); ?></strong><br /><span class="description"><?php esc_html_e( 'Deliver white-label client reports and spreadsheets', 'nexura-ai-search-optimizer' ); ?></span></td>
-					<td style="text-align: center;"><span class="dashicons dashicons-minus" style="color: #8c8f94;"></span></td>
+					<td style="text-align: center; color: #646970;"><?php esc_html_e( 'Single-post PDF', 'nexura-ai-search-optimizer' ); ?></td>
 					<td style="text-align: center; background: #f0f6fc;"><span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span> <strong><?php esc_html_e( 'Included', 'nexura-ai-search-optimizer' ); ?></strong></td>
 				</tr>
 				<tr>
@@ -90,7 +90,7 @@ $naso_upgrade_url = Upsell::get_upgrade_url();
 				<tr>
 					<td style="padding: 12px 20px;"><strong><?php esc_html_e( 'Customer Support', 'nexura-ai-search-optimizer' ); ?></strong></td>
 					<td style="text-align: center; color: #646970;"><?php esc_html_e( 'WordPress.org Forum', 'nexura-ai-search-optimizer' ); ?></td>
-					<td style="text-align: center; background: #f0f6fc; color: #135e96;"><strong><?php esc_html_e( '24/7 Priority Support', 'nexura-ai-search-optimizer' ); ?></strong></td>
+					<td style="text-align: center; background: #f0f6fc; color: #135e96;"><strong><?php esc_html_e( 'Priority Email Support', 'nexura-ai-search-optimizer' ); ?></strong></td>
 				</tr>
 			</tbody>
 		</table>

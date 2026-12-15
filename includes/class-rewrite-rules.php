@@ -72,7 +72,12 @@ class Rewrite_Rules {
 
 		if ( $is_llms ) {
 			if ( ! Settings::get( 'llms_enabled', 1 ) ) {
-				wp_die( esc_html__( 'LLMS.txt endpoint is currently disabled by administrator.', 'nexura-ai-search-optimizer' ), 403 );
+				// Disabled: behave like a normal missing page.
+				global $wp_query;
+				$wp_query->set_404();
+				status_header( 404 );
+				nocache_headers();
+				return;
 			}
 
 			require_once NEXURA_AI_SEARCH_DIR . 'includes/class-llms-generator.php';
@@ -87,7 +92,12 @@ class Rewrite_Rules {
 
 		if ( $is_llms_full ) {
 			if ( ! Settings::get( 'llms_full_enabled', 1 ) ) {
-				wp_die( esc_html__( 'LLMS-full.txt endpoint is currently disabled by administrator.', 'nexura-ai-search-optimizer' ), 403 );
+				// Disabled: behave like a normal missing page.
+				global $wp_query;
+				$wp_query->set_404();
+				status_header( 404 );
+				nocache_headers();
+				return;
 			}
 
 			require_once NEXURA_AI_SEARCH_DIR . 'includes/class-llms-generator.php';

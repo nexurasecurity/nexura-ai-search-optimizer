@@ -1,214 +1,155 @@
-=== Nexura AI Search Optimizer ===
+=== Nexura AI Search Optimizer – LLMs.txt, GEO Audit & AI Crawler Control ===
 Contributors: prokashsarker2026, nexurasecurity, freemius
-Tags: llms.txt, geo, ai search, generative ai, seo
+Tags: llms.txt, ai seo, geo, ai search, chatgpt
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Optimize content for ChatGPT Search, Claude, Perplexity & Google AI Overviews with GEO audits, clean Markdown, bot rules & /llms.txt.
+Generate llms.txt, serve clean Markdown to AI agents, control AI crawlers in robots.txt and audit posts so AI search can quote and cite them.
 
 == Description ==
 
-Welcome to the next generation of search engine optimization: **Generative Engine Optimization (GEO) & AI Search Readiness**.
+AI assistants such as ChatGPT Search, Perplexity, Claude and Google AI Overviews now answer many questions directly and link to the pages they quote. **Nexura AI Search Optimizer** helps your WordPress site become one of those cited sources, a practice called **Generative Engine Optimization (GEO)** or **AI SEO**.
 
-In 2026, web search has fundamentally evolved. Millions of users no longer click traditional blue links on search engines; instead, AI search assistants—including ChatGPT Search, Perplexity AI, Claude, and Google AI Overviews—browse the web in real-time, synthesize information, and quote authoritative sources directly with clickable citation links.
+It sets up the technical basics in about a minute and then shows you, post by post, what to improve.
 
-**Nexura AI Search Optimizer** is an evidence-based WordPress toolkit designed to prepare your website for AI engines: run on-page GEO citation diagnostics, generate community-standard `/llms.txt` and `/llms-full.txt` files, serve clean token-efficient Markdown, and control AI crawler permissions—without slowing down your website or conflicting with existing SEO plugins.
+**What it does, in the free version:**
 
-= Who Is This Plugin For? =
+* **llms.txt and llms-full.txt generator** – creates `/llms.txt` (a Markdown index of your best content, grouped into Pages, Posts and Products) and `/llms-full.txt` (full text) following the llmstxt.org format. Updates automatically when you publish.
+* **Clean Markdown for AI agents** – every post is also available as lightweight Markdown at `?format=markdown` or `/your-post.md`, without menus, sidebars, scripts or ads. Discovery `<link>` tags and HTTP `Link` headers tell agents where to find it.
+* **AI crawler control (robots.txt)** – allow AI *search* bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Applebot) and live answer bots (ChatGPT-User, Claude-User, Perplexity-User) while optionally blocking AI *training* scrapers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Bytespider, CCBot). Allowed bots keep your existing site-wide rules, so nothing private is opened up.
+* **GEO content audit** – scores each post out of 100 on the signals that make content easier for AI to quote: a direct answer up front, facts and figures, clear headings and lists, sources, structured data and filler words. Every score comes with plain-language fixes.
+* **Batch scanning** – scan all unscanned posts, pages and products from the content lists, with a GEO score column right in the list table.
+* **AI Fix prompt** – one click builds a ready-to-paste rewrite prompt for ChatGPT, Claude or Gemini based on that post's weak spots.
+* **Key Takeaways (TL;DR) box** – add a short summary in the editor or with `[nexura_ai_summary]`. It is shown at the top of the post and used in llms.txt and structured data.
+* **Structured data that plays nicely with SEO plugins** – adds Article, WebPage, FAQPage and BreadcrumbList JSON-LD only when no SEO plugin handles schema, so you never get duplicates.
+* **IndexNow** – notifies Bing and Copilot instantly when you publish or update. Automatically skipped on staging and local sites.
+* **Single-post PDF report** – a printable GEO audit report for any post.
+* **Setup wizard** – a five-step wizard, or one click for recommended settings.
 
-* **Content Creators & Bloggers:** Get your guides, tutorials, and articles quoted and cited in ChatGPT Search, Claude, and Perplexity with clickable referral links.
-* **WooCommerce Store Owners:** Optimize your product catalog, specs, stock status, and pricing schema for AI shopping assistants and conversational buyers.
-* **Agencies & SEO Consultants:** Expand your client service offerings from standard SEO to GEO (Generative Engine Optimization) with white-label audit reports.
-* **Publishers & News Sites:** Allow AI search visibility to drive referral traffic while blocking unauthorized bulk model training scrapers from mining your journalism without attribution.
+**Respects your choices:** password-protected posts, drafts, excluded pages, WooCommerce cart/checkout/account pages and posts set to *noindex* in Yoast SEO, Rank Math, SEOPress or The SEO Framework are never published to llms.txt, Markdown, schema or IndexNow.
 
-= Works Alongside Yoast SEO & Rank Math (Zero Conflicts!) =
+= Works with Yoast SEO, Rank Math, AIOSEO and SEOPress =
 
-**"Do I still need Yoast SEO or Rank Math if I install Nexura?"**
-**Yes!** Nexura AI Search Optimizer is **not** a replacement for Yoast SEO, Rank Math, or All in One SEO (AIOSEO); it is designed to be their **specialized generative search companion**:
+Nexura is a companion to your SEO plugin, not a replacement. Your SEO plugin keeps handling titles, meta descriptions and XML sitemaps for Google; Nexura handles the AI side. It detects Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, Slim SEO and Schema Pro and does not output duplicate structured data or touch your meta tags.
 
-* **Yoast SEO & Rank Math:** Focus on traditional search engines (Google, Bing). They generate your XML sitemap (`sitemap.xml`), manage meta titles, descriptions, and Open Graph social sharing cards.
-* **Nexura AI Search Optimizer:** Focuses on generative AI engines (ChatGPT Search, Perplexity, Claude, Apple Intelligence). It generates `/llms.txt`, serves clean Markdown (`?format=markdown` and `.md` URLs), governs AI bot permissions, and runs GEO citation diagnostics.
+= Nexura Pro =
 
-**Built-in SEO Plugin Compatibility Mode:**
-Nexura automatically detects active installations of Yoast SEO, Rank Math, All in One SEO, SEOPress, and Schema Pro. It will **never** inject duplicate JSON-LD schemas or override your existing meta titles. It works harmoniously in the background so you get comprehensive search visibility: Organic Google rankings + AI Search citations!
+The free version is fully functional with no limits on posts. [Nexura Pro](https://checkout.freemius.com/plugin/42525/plan/73995/) adds automation for busy sites and agencies:
 
-= Key Free Features (WordPress.org Edition) =
+* **1-click AI rewriter** using your own OpenAI, Anthropic Claude or Google Gemini API key (you pay the provider directly, no markup).
+* **Scheduled weekly audits** with email alerts when content drops in score.
+* **Site-wide results table** and **CSV / PDF export** for client reporting.
+* **WooCommerce AI shopping data** – product specs, stock and price in llms.txt and Markdown.
+* **AI bot and AI referral analytics** – see visits from AI crawlers and clicks from chatgpt.com, perplexity.ai, claude.ai, gemini.google.com and copilot.microsoft.com.
+* **Priority email support.**
 
-* **Evidence-Based GEO Readiness Audit (Princeton Research Backed):**
-  * **BLUF Check (Bottom Line Up Front):** Ensures your opening 150 words contain a direct, concise answer to improve LLM retrieval scores.
-  * **Statistical Fact Density:** Measures verified statistics, percentages, and benchmark metrics that increase quotation likelihood.
-  * **Heading & Table Structure:** Verifies clean H2/H3 hierarchy, bullet lists, and comparison tables.
-  * **E-E-A-T & Citation Authority:** Validates external reference sources, author credentials, and `dateModified` freshness timestamps.
-  * **Machine-Readable Schema Diagnostics:** Automatically validates and generates JSON-LD Schema (`Article`, `WebPage`, `Product`, `FAQPage`, `SpeakableSpecification`, `BreadcrumbList`, Author E-E-A-T, and `citation` arrays).
-* **Community-Standard /llms.txt & v2 Discovery Engine:** Automatically generates `/llms.txt` and `/llms-full.txt` at your domain root using native WordPress rewrite rules, complete with `llmstxt.org` v2 `<link rel="describedby">` and HTTP `Link:` discovery headers.
-* **Clean Markdown Output (?format=markdown & .md URLs):** Strips away navigation menus, footers, forms, scripts, and ads to serve lightweight, token-efficient Markdown content via both `?format=markdown` and `.md` URL extensions (e.g., `/your-post.md`).
-* **AI Key Takeaways (TL;DR) Box & Shortcode:** Add a high-conversion BLUF summary to any post or page via the editor meta box or `[nexura_ai_summary]` shortcode—automatically injected into `/llms.txt`, `/llms-full.txt`, and `SpeakableSpecification` schema.
-* **IndexNow Instant AI Indexing Protocol:** Automatically pings IndexNow (`api.indexnow.org`) to notify Bing, Microsoft Copilot, and ChatGPT Search the moment you publish or update content, complete with virtual API key verification.
-* **2026 Smart AI Crawler Permissions (Search Engines, Live User Agents & Scrapers):**
-  * **Allow Search Visibility:** Allow `OAI-SearchBot` (ChatGPT Search), `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Applebot`, `DuckAssistBot`, `Amazonbot`, and `YouBot`.
-  * **Allow Live User-Triggered Fetchers:** Dedicated controls for `ChatGPT-User`, `Claude-User`, and `Perplexity-User` when real users paste your links into AI chats.
-  * **Protect Original Content:** Optionally block data-harvesting training scrapers like `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `Meta-ExternalAgent`, and `Bytespider`.
-* **AI Crawler, WAF & Physical robots.txt Health Check:** Built-in dashboard diagnostics detect physical `robots.txt` conflicts, WordPress "Discourage search engines" settings, and Cloudflare Bot Fight Mode considerations.
-* **Individual Page & Post Exclusion:** Easily exclude any specific post or page from `/llms.txt`, AI search engine access, and GEO scanning via post search autocomplete or the editor meta box.
-* **Ultra-Simple 60-Second Setup Wizard:** Guided native onboarding with an instant **"1-Click Express Setup"** option for non-technical bloggers.
-* **100% WordPress Native UI/UX:** Built strictly with WordPress admin design standards (`.wrap`, `.form-table`, `.card`, Dashicons). Zero external CSS bloat, zero Tailwind, zero Bootstrap, and full support for WordPress Admin Color Schemes & Dark Mode.
-* **Performance & Privacy Focused:** Local processing with transient caching and request-level query memoization.
+= External services =
 
-= Free vs Pro Feature Comparison =
+This plugin connects to outside services only in these cases:
 
-The core version of Nexura AI Search Optimizer is 100% free, forever, and fully functional on unlimited posts. [Upgrade to Nexura Pro](https://checkout.freemius.com/plugin/42525/plan/73995/) for advanced bulk workflows, automated scans, and direct AI agent integration:
-
-* **Princeton GEO Readiness Audit:** Free: Single Posts & Pages | Pro: Single + Bulk Library Scan
-* **Community-Standard /llms.txt & /llms-full.txt:** Free: Unlimited | Pro: Unlimited
-* **Clean Markdown (?format=markdown & .md URLs):** Free: Unlimited | Pro: Unlimited
-* **AI Key Takeaways Box ([nexura_ai_summary]):** Free: Included | Pro: Included
-* **IndexNow Instant Indexing (Copilot & ChatGPT):** Free: Included | Pro: Included + Auto-Ping on AI Rewrite
-* **2026 AI Crawler Matrix (14+ Bots):** Free: Full Control | Pro: Full Control
-* **Individual Post & Page Exclusions:** Free: Unlimited | Pro: Unlimited
-* **1-Click AI Fix Prompt Generator:** Free: Included (Manual Copy) | Pro: Included (Manual Copy)
-* **60-Second Onboarding Wizard:** Free: Included | Pro: Included
-* **1-Click AI Content Rewriter (BYOK):** Free: Not Available | Pro: Included (OpenAI GPT-4.1/4o, Claude Sonnet 4/3.7, Gemini 2.5)
-* **Site-Wide Bulk GEO Library Scanner:** Free: Not Available | Pro: Included (Batch Background Scan)
-* **WooCommerce AI Shopping Optimizer:** Free: Basic | Pro: Advanced (Specs, Stock, Prices)
-* **Live AI Crawler Hit & Human AI Referral Analytics:** Free: Not Available | Pro: Included
-* **Automated Weekly Audits & Email Alerts:** Free: Not Available | Pro: Included
-* **Printable PDF & Formula-Safe CSV Export:** Free: Single Post PDF | Pro: Bulk + Single PDF & CSV
-* **Customer Support:** Free: WordPress.org Community | Pro: Priority Engineering Support
-
-= What Nexura Pro Adds (Powered by Freemius) =
-
-For professional bloggers, agencies, and e-commerce websites managing growing libraries, **Nexura Pro** ([Get Nexura Pro Here](https://checkout.freemius.com/plugin/42525/plan/73995/)) adds powerful automation and bulk management tools:
-
-* **1-Click AI Automated Content Rewriter (BYOK):** Connect your own OpenAI (`gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini`), Anthropic (`claude-sonnet-4-20250514`, `claude-3-7-sonnet-latest`, `claude-3-5-sonnet-latest`), or Google (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`) API key. Follows the honest **Bring Your Own Key (BYOK)** model so you pay direct wholesale provider prices (pennies per article) with zero markup or expensive token subscriptions.
-* **Site-Wide Bulk GEO Audit:** Scan every post, page, and custom post type across your entire site via paginated background AJAX without server timeouts.
-* **Automated WP-Cron Scheduler:** Automatically runs weekly audits and alerts you via email when published content loses AI search citation readiness.
-* **Formula-Safe CSV & PDF Export:** Export comprehensive white-label audit reports for team review or client presentations, safeguarded against CSV formula injection.
-* **WooCommerce AI Shopping Optimization:** Automatically feeds high-density product specifications, real-time stock status, SKU, and price schema into your `/llms.txt` and Markdown output.
-* **AI Bot Traffic & Human AI Referral Analytics:** Track real-time visits from 15+ AI crawlers alongside human visitor referral clicks coming from `chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com`, and `you.com`.
-* **Priority Email & Ticket Support:** Direct assistance from our WordPress engineering team.
-
-= External Services =
-
-This plugin connects to external services in specific scenarios:
-
-1. **Freemius SDK (Commercial Licensing & Automatic Updates):**
-   * **Service Provider:** Freemius, Inc. (https://freemius.com/)
-   * **Checkout & Upgrade URL:** https://checkout.freemius.com/plugin/42525/plan/73995/
-   * **Terms of Service:** https://freemius.com/terms/
-   * **Privacy Policy:** https://freemius.com/privacy/
-   * **Data Transmitted:** Site URL, WordPress version, PHP version, active plugins list, and plugin version (transmitted only when the user explicitly opts in or activates a commercial license).
-   * **User Control:** The opt-in screen after activation is completely optional. Users can click "Skip" at any time and use all free features without restriction.
-
-2. **IndexNow Protocol (Instant Search & AI Engine Indexing):**
-   * **Service Endpoint:** https://api.indexnow.org/indexnow
-   * **Documentation & Terms:** https://www.indexnow.org/terms
-   * **Data Transmitted:** When a public post, page, or product is published or updated (and IndexNow is enabled in Advanced Settings), your site's hostname, generated IndexNow verification key, and the public permalink URL of the updated post are sent via a non-blocking ping to `api.indexnow.org`. No personal or visitor data is transmitted.
-   * **User Control:** Can be enabled or disabled at any time under **AI Search Optimizer > Advanced > IndexNow Instant AI Indexing**.
-
-3. **Third-Party AI APIs (Pro Feature - Bring Your Own Key):**
-   * If you configure an API key in the optional Pro AI Content Rewriter, content optimization prompts are sent directly from your WordPress server to your chosen provider:
-     * OpenAI API: https://openai.com/policies/terms-of-use / https://openai.com/privacy/
-     * Anthropic Claude API: https://www.anthropic.com/legal/commercial-terms / https://www.anthropic.com/legal/privacy
-     * Google Gemini API: https://ai.google.dev/gemini-api/terms
-   * No user content or API keys are ever sent to any third-party intermediary or Nexura servers. Direct encrypted SSL API calls occur solely between your server and the chosen provider.
+1. **Freemius** (licensing, opt-in and updates) – https://freemius.com/ – [Terms](https://freemius.com/terms/), [Privacy](https://freemius.com/privacy/). Site URL, WordPress and PHP version, plugin list and plugin version are sent **only if you opt in** or activate a Pro license. You can skip the opt-in and use every free feature.
+2. **IndexNow** – `https://api.indexnow.org/indexnow` – [Terms](https://www.indexnow.org/terms). When IndexNow is enabled and a public post is published or updated, your host name, your IndexNow key and the post URL are sent. No visitor data is sent. Turn it off under *AI Search Optimizer > Advanced*.
+3. **AI providers (Pro only, bring your own key)** – if you add an API key to the Pro AI rewriter, the post content you choose to rewrite is sent from your server directly to that provider: [OpenAI terms](https://openai.com/policies/terms-of-use/) / [privacy](https://openai.com/policies/privacy-policy/), [Anthropic terms](https://www.anthropic.com/legal/commercial-terms) / [privacy](https://www.anthropic.com/legal/privacy), [Google Gemini API terms](https://ai.google.dev/gemini-api/terms). Nothing passes through Nexura servers.
 
 == Installation ==
 
-1. Log into your WordPress admin dashboard.
-2. Navigate to **Plugins > Add New** and search for `Nexura AI Search Optimizer`.
-3. Click **Install Now**, then click **Activate**.
-4. The 5-step Setup Wizard will launch automatically:
-   * Click **"Activate Best-Practice Defaults & Finish"** for instant 10-second setup, or
-   * Step through the 5 guided screens to customize which post types to include and manage AI bot rules.
-5. Your `/llms.txt` is instantly live at `https://yourdomain.com/llms.txt`!
+1. Go to **Plugins > Add New**, search for **Nexura AI Search Optimizer**, then click **Install Now** and **Activate**.
+2. Choose whether to opt in to Freemius usage data, or click **Skip**.
+3. In the Setup Wizard, click **Activate Best-Practice Defaults & Finish**, or step through the five screens.
+4. Visit `https://your-site.com/llms.txt` to see your AI index.
+5. Open **Posts** and click **Scan Unscanned** to get a GEO score for every post.
 
 == Frequently Asked Questions ==
 
-= Will this plugin conflict with Yoast SEO, Rank Math, or All in One SEO? =
+= What is llms.txt? =
 
-No, absolutely not. Nexura includes an automated "SEO Compatibility Mode". If you have Yoast SEO, Rank Math, AIOSEO, or SEOPress active, Nexura detects their schema and will not inject duplicate structured data. Yoast and Rank Math manage your traditional Google search presence (`sitemap.xml`), while Nexura manages your generative AI search presence (`llms.txt`).
+`/llms.txt` is a proposed standard (llmstxt.org): a plain Markdown file at the root of your site that lists your most useful pages with short descriptions, so AI tools can understand your site without parsing heavy HTML. `/llms-full.txt` contains the full text.
 
-= Do I still need Yoast SEO or Rank Math if I use Nexura? =
+= Yoast SEO or AIOSEO already makes an llms.txt file. Do I need this? =
 
-Yes, we strongly recommend keeping them! Combining Yoast or Rank Math with Nexura provides a comprehensive search strategy: traditional organic search optimization + generative AI search readiness.
+If another plugin writes a physical `llms.txt` file to your root folder, your web server serves that file first. Nexura's dashboard warns you when it finds one, so you can choose which generator to keep. Nexura adds more than the file itself: Markdown versions of every post, AI crawler rules, GEO audits, schema and IndexNow.
 
-= What is the difference between OAI-SearchBot, ChatGPT-User, and GPTBot? =
+= Will it conflict with my SEO plugin? =
 
-This is a critical distinction that many site owners miss:
-* `OAI-SearchBot` is OpenAI's search crawler. It indexes your content specifically for ChatGPT Search so that users get clickable citation links back to your site.
-* `ChatGPT-User` is triggered in real-time when a human user asks ChatGPT to browse or summarize a URL on your site.
-* `GPTBot` is OpenAI's training scraper. It downloads your content to train future foundation models.
-Nexura allows you to keep `OAI-SearchBot` and `ChatGPT-User` allowed (to get search traffic and citations) while giving you the option to block `GPTBot` (to protect your original content).
+No. When Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework, Slim SEO or Schema Pro is active, Nexura does not print its own JSON-LD and never changes titles, descriptions or sitemaps.
 
-= Does Nexura work with caching plugins like WP Rocket or LiteSpeed? =
+= What is the difference between OAI-SearchBot, ChatGPT-User and GPTBot? =
 
-Yes. Nexura automatically invalidates its virtual cache whenever you publish or update a post. It also sends standard HTTP `Cache-Control` headers so that external caching layers (such as LiteSpeed, WP Rocket, or Cloudflare) know when to refresh your `/llms.txt` and Markdown endpoints.
+* `OAI-SearchBot` indexes pages for ChatGPT Search results, which link back to you.
+* `ChatGPT-User` fetches a page when a person asks ChatGPT about it.
+* `GPTBot` collects content for training future models.
 
-= What is /llms.txt and why is it important? =
+You can allow the first two for visibility and block the third if you do not want your content used for training. Anthropic (Claude-SearchBot, Claude-User, ClaudeBot) and Perplexity follow the same pattern.
 
-`/llms.txt` is an open community standard (inspired by `robots.txt` and `sitemap.xml`) created to provide AI models and agents with a concise, clean summary of your website's content in Markdown format. It helps AI agents navigate your site efficiently without wasting tokens parsing complex HTML layouts.
+= Does it change my robots.txt file? =
 
-= Does Nexura modify my physical robots.txt file? =
+It only adds rules to WordPress's virtual robots.txt through the standard `robots_txt` filter. It never writes files. If a physical `robots.txt` exists in your root folder, the dashboard tells you, because that file replaces the virtual one.
 
-No. Nexura uses WordPress's native `robots_txt` filter hook to inject virtual directives cleanly. It will never overwrite or corrupt your physical server files.
+= Is the GEO score a guarantee of AI citations? =
 
-= Does this plugin slow down my website? =
+No tool can guarantee that. The score checks signals that research on generative engines (for example the 2024 GEO paper by Aggarwal et al., Princeton and Georgia Tech) links to higher visibility: direct answers, statistics, citations, clear structure and structured data. Treat it as a checklist.
 
-Not at all. Nexura processes everything locally and caches output dynamically using WordPress transients. Queries are bounded and indexed, and no external tracking or blocking APIs run on frontend page loads.
+= Will it slow down my site? =
 
-= How does the Bring Your Own Key (BYOK) AI Agent work in Pro? =
+No. llms.txt is generated once and cached, Markdown is only built when an agent requests it, and nothing extra loads for normal visitors except two small `<link>` tags.
 
-Nexura Pro connects directly to your OpenAI, Anthropic Claude, or Google Gemini API key. Unlike services that charge high recurring monthly subscription fees for AI rewriting, BYOK lets you pay the AI provider directly at wholesale API rates (averaging just $0.01 - $0.03 per article rewrite).
+= Does it work with WooCommerce? =
 
-= Can I use Nexura with WooCommerce? =
+Yes. Products are included in llms.txt and Markdown, and cart, checkout and account pages are excluded automatically. WooCommerce keeps printing its own product schema.
 
-Yes! In the free version, WooCommerce products can be audited and included in `/llms.txt`. With Nexura Pro, advanced AI shopping specifications, live inventory statuses, and pricing schema are automatically formatted for AI shopping assistants.
+= Does it work with caching plugins and CDNs? =
 
-= How do I upgrade to Nexura Pro? =
+Yes. Nexura clears its cache when you publish and sends standard `Cache-Control` headers. If you use Cloudflare's AI bot blocking, make sure the search bots you want are allowed there too.
 
-You can upgrade directly via our secure Freemius checkout at https://checkout.freemius.com/plugin/42525/plan/73995/ or from your WordPress dashboard by clicking the "Upgrade to Pro" button inside the plugin settings.
+= How do I upgrade to Pro? =
+
+Go to **AI Search Optimizer > Upgrade** in your dashboard, or use the [checkout page](https://checkout.freemius.com/plugin/42525/plan/73995/).
 
 == Screenshots ==
 
-1. Dashboard Overview showing site AI health status, live /llms.txt link, and quick GEO audit widget.
-2. Friendly 5-step Setup Wizard with 1-click recommended settings option.
-3. AI Crawler Matrix for granular control over search crawlers, live user fetchers, and training scrapers.
-4. On-Page GEO Readiness Audit with Princeton-backed scoring and machine-readable schema diagnostics.
-5. LLMs.txt post type selector and custom preamble configuration.
+1. Dashboard with llms.txt, Markdown and robots.txt status, the AI crawler health check and a quick GEO audit.
+2. GEO audit with the score breakdown and step-by-step fixes.
+3. GEO score column and batch scanning in the Posts list.
+4. AI crawler settings: allow AI search bots, block training scrapers.
+5. llms.txt settings: post types, summary and limits.
+6. Setup wizard with one-click recommended settings.
 
 == Changelog ==
 
+= 1.2.0 =
+* Security: password-protected, private and draft content can no longer be read through `?format=markdown`, `.md` URLs or `/llms-full.txt`.
+* Fixed: allowing an AI bot in robots.txt no longer re-opens `/wp-admin/` and other site-wide `Disallow` rules for that bot. Rules are skipped when "Discourage search engines" is on.
+* Fixed: a fatal error when the free and Pro versions were installed at the same time.
+* Fixed: "Delete data on uninstall" could also remove settings of other Nexura plugins.
+* Fixed: the Markdown `Link` HTTP header was never sent.
+* Fixed: duplicate Product schema next to WooCommerce, and placeholder SKU/price values.
+* Fixed: users could audit or export reports for posts they are not allowed to edit.
+* Fixed: requesting a bulk PDF report in the free version caused an error.
+* Improved: llms.txt is grouped by post type and respects "noindex" from Yoast SEO, Rank Math, SEOPress and The SEO Framework.
+* Improved: IndexNow is skipped on staging, local and non-public sites.
+* Improved: Article schema now includes the featured image and site logo; FAQ schema only when a page has two or more questions.
+* Improved: the scan reminder only appears on Nexura and content-list screens and can be dismissed for good.
+* Improved: warns when a static llms.txt file (for example from another plugin) overrides Nexura's.
+* Improved: AI model list for the Pro rewriter updated to current OpenAI, Claude and Gemini models.
+* Improved: one "Upgrade" menu item instead of two.
+* Compatibility: declared tested up to WordPress 7.2; CI now lints PHP 7.4 to 8.4.
+
 = 1.1.0 =
-* Added: `llmstxt.org` v2 HTTP `Link:` discovery headers (`rel="describedby"; type="text/plain"` and `rel="alternate"; type="text/markdown"`) and `.md` URL extension mirror (`/post-slug.md`).
-* Added: IndexNow Instant Indexing Protocol (`api.indexnow.org`) with automatic virtual key verification and instant pings for Bing, Microsoft Copilot, and ChatGPT Search.
-* Added: `[nexura_ai_summary]` shortcode and Post Editor Meta Box controls for top-of-post AI Key Takeaways (TL;DR) boxes, integrated into `/llms.txt`, `/llms-full.txt`, and `SpeakableSpecification` schema.
-* Added: Automatic `FAQPage`, `SpeakableSpecification`, Author E-E-A-T (`description`, `url`, `sameAs`), and external `citation` JSON-LD Schema extraction.
-* Added: 2026 Live User-Triggered AI Browsing Agent controls (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) and extended search/training bot directives (`DuckAssistBot`, `Amazonbot`, `YouBot`, `Meta-ExternalAgent`).
-* Added: Human AI Referral Traffic Tracker in Pro Bot Analytics to measure real visitor clicks from ChatGPT, Perplexity, Claude, Gemini, Microsoft Copilot, and You.com.
-* Added: 2026 AI Models in Pro AI Agent (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`, `gpt-4.1`, `gpt-4.1-mini`, `claude-sonnet-4-20250514`, `claude-3-7-sonnet-latest`) with automatic migration for retired Gemini 1.5 models.
-* Added: AI Crawler, WAF & Physical `robots.txt` Health Check diagnostics card on the Dashboard.
-* Improved: Live synchronization of Gutenberg Block Editor and Classic TinyMCE Editor when applying 1-Click AI Rewrites from the Post Edit screen.
-* Improved: Request-level static caching for excluded utility page lookups, eliminating N+1 database queries on admin list tables.
-* Fixed: Virtual `robots.txt` syntax compliance (`User-agent: *`), Bot Analytics hook priority on `/llms.txt` and `.md` endpoints, WooCommerce plugin load-order hook registration, and Editor/Author role capabilities for on-page GEO scans.
+* Added: llmstxt.org discovery headers and `.md` URLs.
+* Added: IndexNow instant indexing.
+* Added: `[nexura_ai_summary]` Key Takeaways box.
+* Added: FAQPage, Speakable and author schema.
+* Added: controls for live AI fetchers (ChatGPT-User, Claude-User, Perplexity-User) and more search/training bots.
+* Added: AI crawler and robots.txt health check.
 
 = 1.0.0 =
-* Initial public release on WordPress.org.
-* Native rewrite rules for `/llms.txt` and `/llms-full.txt`.
-* Clean Markdown output endpoint via `?format=markdown`.
-* Evidence-based on-page GEO readiness audit engine with Princeton academic scoring metrics.
-* 2026 AI Bot Permission Matrix (`OAI-SearchBot`, `GPTBot`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`).
-* Deep compatibility mode for Yoast SEO, Rank Math, and All in One SEO.
-* WordPress Native 5-step Setup Wizard with 1-click Express Setup.
-* Full integration with Freemius SDK for secure, seamless Pro upgrades.
+* Initial release.
 
 == Upgrade Notice ==
 
-= 1.1.0 =
-Major 2026 GEO Update: Adds llmstxt.org v2 Link headers & .md URLs, IndexNow instant AI indexing, [nexura_ai_summary] Key Takeaways boxes, auto FAQPage/Speakable Schema, and 26 stability fixes.
-
-= 1.0.0 =
-Welcome to Nexura AI Search Optimizer! Optimize your WordPress site for ChatGPT Search, Claude, Perplexity, and Google AI Overviews today.
+= 1.2.0 =
+Important privacy and robots.txt fixes: protected content is no longer exposed as Markdown, and allowing AI bots no longer opens /wp-admin/ to them. Update recommended.

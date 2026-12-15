@@ -175,6 +175,7 @@ $base_excludes = array(
 	'tests',
 	'docs',
 	'node_modules',
+	'assets/wordpress-org',
 	'FINAL_DEVELOPMENT_GUIDE.md',
 );
 
@@ -220,7 +221,15 @@ if ( $res_pro && file_exists( $pro_zip_path ) ) {
 		$entry_name = 'nexura-ai-search-optimizer/nexura-ai-search-optimizer.php';
 		$main_content = $zip_mod->getFromName( $entry_name );
 		if ( false !== $main_content ) {
-			$main_content = str_replace( "'is_premium'          => false,", "'is_premium'          => true,", $main_content );
+			// Whitespace-tolerant: the old fixed-width str_replace() silently did nothing.
+			$main_content = preg_replace( "/('is_premium'\s*=>\s*)false/", '${1}true', $main_content, 1, $premium_count );
+			$main_content = preg_replace( '/set_basename\(\s*false\s*,/', 'set_basename( true,', $main_content, 1 );
+			if ( 1 !== $premium_count ) {
+				echo "   [ERROR] Could not set 'is_premium' => true in the Pro build. Aborting.\n";
+				$zip_mod->close();
+				@unlink( $pro_zip_path );
+				exit( 1 );
+			}
 			$zip_mod->addFromString( $entry_name, $main_content );
 		}
 		$zip_mod->close();

@@ -32,7 +32,7 @@ $is_selected_utility = $selected_post_id && \NexuraAISearch\LLMS_Generator::is_e
 <div class="card naso-card">
 	<h2><span class="dashicons dashicons-chart-pie"></span> <?php esc_html_e( 'Generative Engine Optimization (GEO) On-Page Scanner', 'nexura-ai-search-optimizer' ); ?></h2>
 	<p class="description">
-		<?php esc_html_e( 'Analyze individual posts and pages against empirical citation criteria researched by Princeton University, Georgia Tech, and modern AI Search standards.', 'nexura-ai-search-optimizer' ); ?>
+		<?php esc_html_e( 'Analyze individual posts and pages against citation criteria drawn from published Generative Engine Optimization (GEO) research and current AI search guidelines.', 'nexura-ai-search-optimizer' ); ?>
 	</p>
 
 	<?php if ( $is_selected_utility ) : ?>
@@ -108,14 +108,14 @@ $is_selected_utility = $selected_post_id && \NexuraAISearch\LLMS_Generator::is_e
 			<div>
 				<h3 style="margin-top: 0; color: #1d2327;">
 					<span class="dashicons dashicons-star-filled" style="color: #f0b849;"></span>
-					<?php esc_html_e( 'Need to Audit Your Entire Library at Once?', 'nexura-ai-search-optimizer' ); ?>
+					<?php esc_html_e( 'Fix Low Scores Faster with Nexura Pro', 'nexura-ai-search-optimizer' ); ?>
 				</h3>
 				<p style="margin-bottom: 0; max-width: 700px; color: #50575e;">
-					<?php esc_html_e( 'Nexura Pro features Automated Bulk Scanning, Weekly Scheduled Audits, CSV / PDF Reports, and Priority E-E-A-T Schema Enhancement.', 'nexura-ai-search-optimizer' ); ?>
+					<?php esc_html_e( 'Rewrite weak content with your own OpenAI, Claude or Gemini key, schedule weekly audits with email alerts, export site-wide CSV / PDF reports and see which AI bots visit your site.', 'nexura-ai-search-optimizer' ); ?>
 				</p>
 			</div>
 			<a href="<?php echo esc_url( \NexuraAISearch\Admin\Upsell::get_upgrade_url() ); ?>" class="button button-primary">
-				<?php esc_html_e( 'Unlock Bulk Audits &rarr;', 'nexura-ai-search-optimizer' ); ?>
+				<?php esc_html_e( 'See Pro Features &rarr;', 'nexura-ai-search-optimizer' ); ?>
 			</a>
 		</div>
 	</div>

@@ -176,8 +176,10 @@ class Settings {
 	 * @return bool True if active Pro license exists.
 	 */
 	public static function is_pro() {
+		// A license alone is not enough: the free (wp.org) build has no pro/ folder until
+		// the user installs the Pro download, so Pro UI must stay off until then.
 		if ( function_exists( 'naso_fs' ) && is_object( naso_fs() ) ) {
-			return (bool) naso_fs()->can_use_premium_code();
+			return naso_fs()->can_use_premium_code() && file_exists( NEXURA_AI_SEARCH_DIR . 'pro/class-pro.php' );
 		}
 		return false;
 	}

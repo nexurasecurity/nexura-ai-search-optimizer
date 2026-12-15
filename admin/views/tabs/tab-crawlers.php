@@ -128,7 +128,7 @@ $settings = Settings::get_all();
 					<td>
 						<label for="naso_block_bytespider">
 							<input type="checkbox" id="naso_block_bytespider" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[block_bytespider]" value="1" <?php checked( 1, $settings['block_bytespider'] ); ?> />
-							<code>Disallow: Bytespider</code> (<?php esc_html_e( 'Recommended: High frequency scraping bot that rarely provides traffic', 'nexura-ai-search-optimizer' ); ?>)
+							<code>Bytespider, CCBot, cohere-training-data-crawler</code> (<?php esc_html_e( 'Recommended: bulk training scrapers that send no visitors back', 'nexura-ai-search-optimizer' ); ?>)
 						</label>
 					</td>
 				</tr>

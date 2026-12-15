@@ -111,7 +111,7 @@ unset( $public_types['attachment'] );
 			<?php elseif ( 2 === $step ) : ?>
 				<!-- Step 2: LLMS.txt -->
 				<h2><?php esc_html_e( 'Step 2: Enable LLMS.txt Endpoints', 'nexura-ai-search-optimizer' ); ?></h2>
-				<p><?php esc_html_e( 'The /llms.txt file is the 2026 standard for helping AI models locate and digest your website documentation.', 'nexura-ai-search-optimizer' ); ?></p>
+				<p><?php esc_html_e( 'The /llms.txt file is an emerging standard that helps AI models find and understand your most important content.', 'nexura-ai-search-optimizer' ); ?></p>
 
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="naso_save_wizard_step" />
@@ -269,7 +269,7 @@ unset( $public_types['attachment'] );
 						<div class="naso-audit-inline-card">
 							<h4 style="margin: 0 0 6px 0; font-size: 15px;"><span class="dashicons dashicons-performance" style="color:#2271b1; margin-right: 4px;"></span> <?php esc_html_e( 'Instant Baseline GEO Scan', 'nexura-ai-search-optimizer' ); ?></h4>
 							<p class="description" style="margin-bottom: 14px; font-size: 13px;">
-								<?php esc_html_e( 'Test your latest published post against Princeton University citation benchmarks right now:', 'nexura-ai-search-optimizer' ); ?>
+								<?php esc_html_e( 'Test your latest published post against GEO citation criteria right now:', 'nexura-ai-search-optimizer' ); ?>
 								<strong><?php echo esc_html( get_the_title( $sample_post[0] ) ); ?></strong>
 							</p>
 							<input type="hidden" id="naso_quick_post_id" value="<?php echo esc_attr( $sample_post[0]->ID ); ?>" />

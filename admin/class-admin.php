@@ -147,12 +147,13 @@ class Admin {
 			array( $this, 'render_main_page' )
 		);
 
-		// Pro Submenu (Only shown if Pro is not active)
-		if ( ! function_exists( 'naso_fs' ) || ! naso_fs()->can_use_premium_code() ) {
+		// Feature comparison page. Hidden from the sidebar because Freemius already adds its
+		// own "Upgrade" (pricing) item; two upgrade entries looked pushy and confused users.
+		if ( ! Settings::is_pro() ) {
 			add_submenu_page(
-				$main_slug,
+				'',
 				__( 'Upgrade to Nexura Pro', 'nexura-ai-search-optimizer' ),
-				'<span style="color:#2271b1;font-weight:600;">' . __( 'Upgrade to Pro ★', 'nexura-ai-search-optimizer' ) . '</span>',
+				__( 'Free vs Pro', 'nexura-ai-search-optimizer' ),
 				'manage_options',
 				'nexura-ai-search-upgrade',
 				array( $this, 'render_upgrade_page' )
@@ -193,7 +194,7 @@ class Admin {
 			true
 		);
 
-		$is_pro = ( function_exists( 'naso_fs' ) && is_object( naso_fs() ) && naso_fs()->can_use_premium_code() );
+		$is_pro = Settings::is_pro();
 		$has_pro_ai = ( $is_pro && class_exists( '\NexuraAISearchPro\AI_Agent' ) && \NexuraAISearchPro\AI_Agent::is_configured() );
 		$upgrade_url = ( function_exists( 'naso_fs' ) && is_object( naso_fs() ) ) ? naso_fs()->get_upgrade_url() : admin_url( 'admin.php?page=nexura-ai-search-upgrade' );
 
@@ -228,10 +229,6 @@ class Admin {
 			'<a href="' . esc_url( admin_url( 'admin.php?page=nexura-ai-search-audit' ) ) . '">' . esc_html__( 'GEO Audit', 'nexura-ai-search-optimizer' ) . '</a>',
 		);
 
-		if ( ! function_exists( 'naso_fs' ) || ! naso_fs()->can_use_premium_code() ) {
-			$upgrade_url = function_exists( 'naso_fs' ) ? naso_fs()->get_upgrade_url() : admin_url( 'admin.php?page=nexura-ai-search-upgrade' );
-			$custom_links[] = '<a href="' . esc_url( $upgrade_url ) . '" style="color:#d63638;font-weight:600;">' . esc_html__( 'Go Pro', 'nexura-ai-search-optimizer' ) . '</a>';
-		}
 
 		return array_merge( $custom_links, $links );
 	}
@@ -277,8 +274,8 @@ class Admin {
 		}
 
 		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
-		if ( ! $post_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid Post ID specified.', 'nexura-ai-search-optimizer' ) ) );
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid Post ID or unauthorized access.', 'nexura-ai-search-optimizer' ) ) );
 		}
 
 		$auditor = new GEO_Audit();

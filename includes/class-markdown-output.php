@@ -22,7 +22,8 @@ class Markdown_Output {
 	 * @return void
 	 */
 	public function register_hooks() {
-		add_action( 'send_headers', array( $this, 'send_http_discovery_headers' ) );
+		// 'wp' runs after the main query, so is_singular() works; send_headers runs before it.
+		add_action( 'wp', array( $this, 'send_http_discovery_headers' ) );
 		add_action( 'wp_head', array( $this, 'output_head_links' ), 5 );
 		add_shortcode( 'nexura_ai_summary', array( $this, 'render_ai_summary_shortcode' ) );
 		add_filter( 'the_content', array( $this, 'prepend_ai_summary_box' ), 5 );
@@ -34,7 +35,7 @@ class Markdown_Output {
 	 * @return void
 	 */
 	public function send_http_discovery_headers() {
-		if ( is_admin() || headers_sent() ) {
+		if ( is_admin() || headers_sent() || is_feed() || is_robots() || wp_doing_ajax() ) {
 			return;
 		}
 
@@ -44,7 +45,7 @@ class Markdown_Output {
 			$links[] = '<' . esc_url_raw( home_url( '/llms.txt' ) ) . '>; rel="describedby"; type="text/plain"';
 		}
 
-		if ( is_singular() && Settings::get( 'markdown_output_enabled', 1 ) && Settings::get( 'markdown_head_link', 1 ) ) {
+		if ( is_singular() && Settings::get( 'markdown_output_enabled', 1 ) && Settings::get( 'markdown_head_link', 1 ) && LLMS_Generator::is_indexable_post( get_queried_object_id() ) ) {
 			$post_id  = get_queried_object_id();
 			$post_url = get_permalink( $post_id );
 			if ( $post_url ) {
@@ -72,7 +73,7 @@ class Markdown_Output {
 		}
 
 		// Output alternate markdown link on singular posts/pages
-		if ( is_singular() && Settings::get( 'markdown_output_enabled', 1 ) && Settings::get( 'markdown_head_link', 1 ) ) {
+		if ( is_singular() && Settings::get( 'markdown_output_enabled', 1 ) && Settings::get( 'markdown_head_link', 1 ) && LLMS_Generator::is_indexable_post( get_queried_object_id() ) ) {
 			$post_id  = get_queried_object_id();
 			$post_url = get_permalink( $post_id );
 			if ( $post_url ) {
@@ -84,7 +85,7 @@ class Markdown_Output {
 		// Output GEO Schema JSON-LD on singular posts/pages if no third-party SEO plugin is handling it
 		if ( is_singular() ) {
 			$post_id = get_queried_object_id();
-			if ( $post_id && ( ! Schema_Diagnostics::has_seo_plugin() || get_post_meta( $post_id, '_naso_schema_json_ld', true ) ) ) {
+			if ( $post_id && LLMS_Generator::is_indexable_post( $post_id ) && ( ! Schema_Diagnostics::has_seo_plugin() || get_post_meta( $post_id, '_naso_schema_json_ld', true ) ) ) {
 				$schema = Schema_Diagnostics::generate_post_schema( $post_id );
 				if ( ! empty( $schema ) ) {
 					echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>' . "\n";
@@ -101,14 +102,17 @@ class Markdown_Output {
 	 */
 	public function render_singular( $post_id ) {
 		$post = get_post( $post_id );
-		if ( ! $post || 'publish' !== $post->post_status ) {
-			wp_die( esc_html__( 'Content not found or not published.', 'nexura-ai-search-optimizer' ), 404 );
-		}
 
-		// Exclude WooCommerce utility pages from AI Markdown endpoint
+		// Never leak drafts, private or password-protected content, excluded pages,
+		// non-public post types or posts set to "noindex" in an SEO plugin.
 		require_once NEXURA_AI_SEARCH_DIR . 'includes/class-llms-generator.php';
-		if ( LLMS_Generator::is_excluded_utility_page( $post ) ) {
-			wp_die( esc_html__( 'This utility page is not indexed for AI consumption.', 'nexura-ai-search-optimizer' ), 403 );
+		if ( ! $post || ! LLMS_Generator::is_indexable_post( $post ) ) {
+			status_header( 404 );
+			nocache_headers();
+			header( 'Content-Type: text/plain; charset=utf-8' );
+			header( 'X-Robots-Tag: noindex' );
+			echo 'Not found.';
+			exit;
 		}
 
 		$title       = LLMS_Generator::clean_plain_text( get_the_title( $post ) );

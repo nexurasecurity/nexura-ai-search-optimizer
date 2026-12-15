@@ -54,7 +54,7 @@ $naso_current_tab = apply_filters( 'naso_admin_current_tab', $naso_current_tab, 
 			<span class="dashicons dashicons-superhero-alt naso-brand-icon"></span>
 			<div>
 				<h1><?php esc_html_e( 'Nexura AI Search Optimizer', 'nexura-ai-search-optimizer' ); ?></h1>
-				<p class="naso-subtitle"><?php esc_html_e( 'Generative Engine Optimization (GEO) & Machine-Readable Content Infrastructure for 2026', 'nexura-ai-search-optimizer' ); ?></p>
+				<p class="naso-subtitle"><?php esc_html_e( 'Get found and cited by ChatGPT, Claude, Perplexity and Google AI Overviews', 'nexura-ai-search-optimizer' ); ?></p>
 			</div>
 		</div>
 		<div class="naso-header-actions">

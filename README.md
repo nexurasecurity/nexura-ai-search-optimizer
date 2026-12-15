@@ -5,8 +5,8 @@
   <br><br>
   <img src="https://img.shields.io/badge/Requires_WP-6.0+-blue.svg?style=for-the-badge" alt="Requires WP 6.0+">
   <img src="https://img.shields.io/badge/Requires_PHP-7.4+-blue.svg?style=for-the-badge" alt="Requires PHP 7.4+">
-  <img src="https://img.shields.io/badge/Version-1.1.0-orange.svg?style=for-the-badge" alt="Version 1.1.0">
-  <img src="https://img.shields.io/badge/Tested_up_to-7.1-green.svg?style=for-the-badge" alt="Tested WP 7.1">
+  <img src="https://img.shields.io/badge/Version-1.2.0-orange.svg?style=for-the-badge" alt="Version 1.2.0">
+  <img src="https://img.shields.io/badge/Tested_up_to-7.2-green.svg?style=for-the-badge" alt="Tested WP 7.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv2-blue.svg?style=for-the-badge" alt="License GPLv2"></a>
   <br>
   <a href="https://github.com/nexurasecurity/nexura-ai-search-optimizer/actions/workflows/ci.yml"><img src="https://github.com/nexurasecurity/nexura-ai-search-optimizer/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>

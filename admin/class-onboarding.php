@@ -68,7 +68,7 @@ class Onboarding {
 	 */
 	public function register_wizard_page() {
 		add_submenu_page(
-			null, // Hidden from menu sidebar
+			'', // Hidden from menu sidebar
 			__( 'Nexura AI Setup Wizard', 'nexura-ai-search-optimizer' ),
 			__( 'Setup Wizard', 'nexura-ai-search-optimizer' ),
 			'manage_options',

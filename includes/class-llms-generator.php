@@ -79,8 +79,8 @@ class LLMS_Generator {
 		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 
 		// Normalize special typography quotes and hyphens to ASCII equivalents for token savings
-		$search  = array( '&#8217;', '&#8216;', '&#8220;', '&#8221;', '&#8211;', '&#8212;', '&#039;', '&apos;', "\xc2\xa0" );
-		$replace = array( "'", "'", '"', '"', '-', '--', "'", "'", ' ' );
+		$search  = array( '&#8217;', '&#8216;', '&#8220;', '&#8221;', '&#8211;', '&#8212;', '&#039;', '&apos;', "\xc2\xa0", "\u{2019}", "\u{2018}", "\u{201C}", "\u{201D}", "\u{2013}", "\u{2014}" );
+		$replace = array( "'", "'", '"', '"', '-', '--', "'", "'", ' ', "'", "'", '"', '"', '-', '--' );
 		$text    = str_replace( $search, $replace, $text );
 
 		// Normalize multiple whitespace to single space unless preserving code block indentation
@@ -311,6 +311,92 @@ class LLMS_Generator {
 	}
 
 	/**
+	 * Whether a post may be exposed to AI agents (llms.txt, Markdown, schema, IndexNow).
+	 *
+	 * A post qualifies only when it is published, not password protected, of a supported
+	 * and publicly viewable post type, not excluded (utility page or manual exclusion) and
+	 * not marked "noindex" in Yoast SEO, Rank Math, SEOPress or The SEO Framework.
+	 *
+	 * @param int|\WP_Post $post Post object or ID.
+	 * @return bool
+	 */
+	public static function is_indexable_post( $post ) {
+		$post_obj = get_post( $post );
+		if ( ! $post_obj ) {
+			return false;
+		}
+
+		$indexable = (
+			'publish' === $post_obj->post_status
+			&& '' === (string) $post_obj->post_password
+			&& is_post_type_viewable( $post_obj->post_type )
+			&& in_array( $post_obj->post_type, Settings::get_supported_post_types(), true )
+			&& ! self::is_excluded_utility_page( $post_obj )
+			&& ! self::is_noindexed_by_seo_plugin( $post_obj->ID )
+		);
+
+		/**
+		 * Filter whether a post is exposed to AI agents.
+		 *
+		 * @param bool     $indexable Whether the post is exposed.
+		 * @param \WP_Post $post_obj  Post object.
+		 */
+		return (bool) apply_filters( 'naso_is_post_indexable', $indexable, $post_obj );
+	}
+
+	/**
+	 * Detect a per-post "noindex" set in a popular SEO plugin.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function is_noindexed_by_seo_plugin( $post_id ) {
+		// Yoast SEO: 1 = noindex, 2 = index, empty = post type default.
+		if ( '1' === (string) get_post_meta( $post_id, '_yoast_wpseo_meta-robots-noindex', true ) ) {
+			return true;
+		}
+
+		// Rank Math: array of robots directives.
+		$rank_math = get_post_meta( $post_id, 'rank_math_robots', true );
+		if ( is_array( $rank_math ) && in_array( 'noindex', $rank_math, true ) ) {
+			return true;
+		}
+
+		// SEOPress: "yes" means noindex.
+		if ( 'yes' === (string) get_post_meta( $post_id, '_seopress_robots_index', true ) ) {
+			return true;
+		}
+
+		// The SEO Framework.
+		if ( '1' === (string) get_post_meta( $post_id, '_genesis_noindex', true ) ) {
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Best sitemap URL for the active setup (SEO plugin sitemaps replace the core one).
+	 *
+	 * @return string
+	 */
+	public static function get_sitemap_url() {
+		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
+			return home_url( '/sitemap_index.xml' );
+		}
+		if ( defined( 'AIOSEO_VERSION' ) ) {
+			return home_url( '/sitemap.xml' );
+		}
+		if ( function_exists( 'get_sitemap_url' ) ) {
+			$core = get_sitemap_url( 'index' );
+			if ( $core ) {
+				return $core;
+			}
+		}
+		return home_url( '/wp-sitemap.xml' );
+	}
+
+	/**
 	 * Build text content string.
 	 *
 	 * @param bool $is_full Whether to include full text.
@@ -349,6 +435,7 @@ class LLMS_Generator {
 			'post_type'      => $post_types,
 			'post_status'    => 'publish',
 			'posts_per_page' => $fetch_limit,
+			'has_password'   => false,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
 			'no_found_rows'  => true,
@@ -356,34 +443,31 @@ class LLMS_Generator {
 
 		$query = new \WP_Query( $args );
 
-		$output .= "## Main Content & Documentation\n\n";
-
+		// Group links by post type (Pages, Posts, Products, ...) as recommended by llmstxt.org.
+		$sections = array();
 		if ( $query->have_posts() ) {
 			$count = 0;
 			while ( $query->have_posts() ) {
 				$query->the_post();
 
-				// Double-check utility slug exclusion
-				if ( self::is_excluded_utility_page( get_the_ID() ) ) {
+				if ( ! self::is_indexable_post( get_the_ID() ) ) {
 					continue;
 				}
 
 				$post_title = self::clean_plain_text( get_the_title() );
 				$permalink  = get_permalink();
+				$line       = sprintf( '- [%s](%s)', $post_title, $permalink );
 
 				if ( $include_excerpts ) {
 					$ai_summary    = get_post_meta( get_the_ID(), '_naso_ai_summary', true );
 					$raw_excerpt   = ! empty( $ai_summary ) ? $ai_summary : get_the_excerpt();
 					$clean_excerpt = self::clean_plain_text( wp_strip_all_tags( $raw_excerpt ) );
-
 					if ( ! empty( $clean_excerpt ) ) {
-						$output .= sprintf( "- [%s](%s): %s\n", $post_title, $permalink, $clean_excerpt );
-					} else {
-						$output .= sprintf( "- [%s](%s)\n", $post_title, $permalink );
+						$line .= ': ' . $clean_excerpt;
 					}
-				} else {
-					$output .= sprintf( "- [%s](%s)\n", $post_title, $permalink );
 				}
+
+				$sections[ get_post_type() ][] = $line;
 
 				$count++;
 				if ( $count >= $max_links ) {
@@ -391,12 +475,23 @@ class LLMS_Generator {
 				}
 			}
 			wp_reset_postdata();
-		} else {
-			$output .= "- [" . $site_name . "](" . home_url( '/' ) . ")\n";
 		}
 
-		$output .= "\n## Optional\n\n";
-		$output .= "- [Sitemap](" . home_url( '/wp-sitemap.xml' ) . "): XML sitemap index\n";
+		if ( empty( $sections ) ) {
+			$output .= "## Main Content\n\n- [" . $site_name . '](' . home_url( '/' ) . ")\n";
+		} else {
+			foreach ( $post_types as $type ) {
+				if ( empty( $sections[ $type ] ) ) {
+					continue;
+				}
+				$type_obj = get_post_type_object( $type );
+				$label    = $type_obj ? $type_obj->labels->name : ucfirst( $type );
+				$output  .= '## ' . self::clean_plain_text( $label ) . "\n\n" . implode( "\n", $sections[ $type ] ) . "\n\n";
+			}
+		}
+
+		$output .= "## Optional\n\n";
+		$output .= '- [Sitemap](' . self::get_sitemap_url() . "): XML sitemap index\n";
 		$output .= "- [Home](" . home_url( '/' ) . "): Homepage\n";
 
 		// If full text requested, append top published contents in clean markdown
@@ -415,6 +510,7 @@ class LLMS_Generator {
 				'post_type'      => $post_types,
 				'post_status'    => 'publish',
 				'posts_per_page' => $full_fetch_limit,
+				'has_password'   => false,
 				'orderby'        => 'date',
 				'order'          => 'DESC',
 				'no_found_rows'  => true,
@@ -426,7 +522,7 @@ class LLMS_Generator {
 				while ( $full_query->have_posts() ) {
 					$full_query->the_post();
 
-					if ( self::is_excluded_utility_page( get_the_ID() ) ) {
+					if ( ! self::is_indexable_post( get_the_ID() ) ) {
 						continue;
 					}
 
@@ -442,7 +538,8 @@ class LLMS_Generator {
 						$output .= '> **Key Takeaways:** ' . self::clean_plain_text( wp_strip_all_tags( $full_ai_summary ) ) . "\n\n";
 					}
 
-					$content_markdown = $md_converter->convert_html_to_markdown( $post->post_content );
+					// Raw content: render blocks but drop shortcodes so no [shortcode] noise or form markup leaks in.
+					$content_markdown = $md_converter->convert_html_to_markdown( strip_shortcodes( do_blocks( $post->post_content ) ) );
 					$output          .= $content_markdown . "\n\n";
 					$output          .= "---\n\n";
 

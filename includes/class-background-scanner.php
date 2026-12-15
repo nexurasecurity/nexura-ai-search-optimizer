@@ -241,6 +241,10 @@ class Background_Scanner {
 		$auditor = new GEO_Audit();
 		$results = array();
 
+		$target_ids = array_values( array_filter( $target_ids, function ( $id ) {
+			return $id > 0 && current_user_can( 'edit_post', $id );
+		} ) );
+
 		foreach ( $target_ids as $p_id ) {
 			if ( LLMS_Generator::is_excluded_utility_page( $p_id ) ) {
 				delete_post_meta( $p_id, '_naso_geo_score' );
@@ -329,7 +333,10 @@ class Background_Scanner {
 	public function ajax_dismiss_notice() {
 		check_ajax_referer( 'naso_admin_nonce', 'nonce' );
 		$user_id = get_current_user_id();
-		set_transient( self::TRANSIENT_DISMISS_BANNER . $user_id, 1, DAY_IN_SECONDS );
+		if ( $user_id ) {
+			// Permanent per-user dismissal: the reminder never comes back to nag on every screen.
+			update_user_meta( $user_id, 'naso_scan_notice_dismissed', 1 );
+		}
 		wp_send_json_success();
 	}
 
@@ -398,14 +405,23 @@ class Background_Scanner {
 			<?php
 		}
 
-		// 2. Global notice if initial scan is needed or in progress
+		// 2. Scan reminder: only on this plugin's screens and on supported content lists,
+		// only for users who can edit, and dismissible for good (WordPress.org guideline 11).
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
 		$screen = get_current_screen();
-		if ( ! $screen || 'post' === $screen->base ) {
-			return; // Don't show banner inside block editor or classic editor screen
+		if ( ! $screen ) {
+			return;
+		}
+		$is_plugin_screen = ( false !== strpos( (string) $screen->id, 'nexura-ai-search' ) );
+		$is_content_list  = ( 'edit' === $screen->base && in_array( $screen->post_type, Settings::get_supported_post_types(), true ) );
+		if ( ! $is_plugin_screen && ! $is_content_list ) {
+			return;
 		}
 
 		$user_id = get_current_user_id();
-		if ( get_transient( self::TRANSIENT_DISMISS_BANNER . $user_id ) ) {
+		if ( get_user_meta( $user_id, 'naso_scan_notice_dismissed', true ) || get_transient( self::TRANSIENT_DISMISS_BANNER . $user_id ) ) {
 			return;
 		}
 

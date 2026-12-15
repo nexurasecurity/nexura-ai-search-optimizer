@@ -65,6 +65,26 @@ class Schema_Diagnostics {
 			);
 		}
 
+		// The SEO Framework
+		if ( defined( 'THE_SEO_FRAMEWORK_VERSION' ) ) {
+			$detected[] = array(
+				'slug'    => 'autodescription',
+				'name'    => 'The SEO Framework',
+				'version' => THE_SEO_FRAMEWORK_VERSION,
+				'status'  => 'active',
+			);
+		}
+
+		// Slim SEO
+		if ( defined( 'SLIM_SEO_VER' ) ) {
+			$detected[] = array(
+				'slug'    => 'slim-seo',
+				'name'    => 'Slim SEO',
+				'version' => SLIM_SEO_VER,
+				'status'  => 'active',
+			);
+		}
+
 		// Schema Pro
 		if ( defined( 'BSF_AIOSRS_PRO_VER' ) ) {
 			$detected[] = array(
@@ -253,31 +273,26 @@ class Schema_Diagnostics {
 
 		$graph = array();
 
-		if ( 'product' === $post->post_type && function_exists( 'wc_get_product' ) ) {
-			$wc_product   = wc_get_product( $post_id );
-			$price        = $wc_product ? $wc_product->get_price() : '0.00';
-			$sku          = ( $wc_product && $wc_product->get_sku() ) ? $wc_product->get_sku() : 'SKU-' . $post_id;
-			$currency     = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD';
-			$availability = ( $wc_product && $wc_product->is_in_stock() ) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+		$image_url = get_the_post_thumbnail_url( $post, 'full' );
 
-			$graph[] = array(
-				'@type'         => 'Product',
-				'@id'           => $url . '#product',
-				'name'          => $title,
-				'url'           => $url,
-				'sku'           => $sku,
-				'datePublished' => $date_pub,
-				'dateModified'  => $date_mod,
-				'author'        => $author,
-				'offers'        => array(
-					'@type'         => 'Offer',
-					'price'         => $price,
-					'priceCurrency' => $currency,
-					'availability'  => $availability,
-					'url'           => $url,
-				),
+		$publisher = array(
+			'@type' => 'Organization',
+			'name'  => get_bloginfo( 'name' ),
+			'url'   => home_url( '/' ),
+		);
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+		$logo    = $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : get_site_icon_url( 512 );
+		if ( $logo ) {
+			$publisher['logo'] = array(
+				'@type' => 'ImageObject',
+				'url'   => $logo,
 			);
-		} elseif ( 'post' === $post->post_type ) {
+		}
+
+		// WooCommerce already prints complete Product + Offer markup on product pages.
+		// A second, thinner Product node would create duplicate-item warnings in Search
+		// Console, so products only get the WebPage/Breadcrumb nodes below.
+		if ( 'post' === $post->post_type ) {
 			$article_node = array(
 				'@type'            => 'Article',
 				'@id'              => $url . '#article',
@@ -287,12 +302,11 @@ class Schema_Diagnostics {
 				'dateModified'     => $date_mod,
 				'author'           => $author,
 				'speakable'        => $speakable,
-				'publisher'        => array(
-					'@type' => 'Organization',
-					'name'  => get_bloginfo( 'name' ),
-					'url'   => home_url( '/' ),
-				),
+				'publisher'        => $publisher,
 			);
+			if ( $image_url ) {
+				$article_node['image'] = $image_url;
+			}
 			if ( ! empty( $citations ) ) {
 				$article_node['citation'] = $citations;
 			}
@@ -309,6 +323,9 @@ class Schema_Diagnostics {
 			'author'        => $author,
 			'speakable'     => $speakable,
 		);
+		if ( $image_url ) {
+			$webpage_node['primaryImageOfPage'] = $image_url;
+		}
 		$ai_summary = get_post_meta( $post_id, '_naso_ai_summary', true );
 		if ( ! empty( $ai_summary ) ) {
 			$webpage_node['abstract'] = wp_strip_all_tags( $ai_summary );
@@ -316,8 +333,9 @@ class Schema_Diagnostics {
 		$graph[] = $webpage_node;
 
 		// Auto-extract FAQPage schema from question headings (<h2>/<h3>) + answer paragraphs
+		// Only when the page really reads like an FAQ (two or more question headings with answers).
 		$faq_entities = self::extract_faq_entities( $post->post_content );
-		if ( ! empty( $faq_entities ) ) {
+		if ( count( $faq_entities ) >= 2 ) {
 			$graph[] = array(
 				'@type'      => 'FAQPage',
 				'@id'        => $url . '#faq',

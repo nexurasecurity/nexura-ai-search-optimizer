@@ -69,17 +69,42 @@ class IndexNow {
 			return;
 		}
 
-		$supported_types = Settings::get_supported_post_types();
-		if ( ! in_array( $post->post_type, $supported_types, true ) ) {
-			return;
-		}
-
 		require_once NEXURA_AI_SEARCH_DIR . 'includes/class-llms-generator.php';
-		if ( LLMS_Generator::is_excluded_utility_page( $post ) ) {
+		if ( ! LLMS_Generator::is_indexable_post( $post ) ) {
 			return;
 		}
 
 		self::ping_post( $post->ID );
+	}
+
+	/**
+	 * Only live, public sites should notify search engines. Staging copies, local
+	 * installs and sites with "Discourage search engines" enabled are skipped.
+	 *
+	 * @param string|null $host Site host name.
+	 * @return bool
+	 */
+	public static function is_pingable_environment( $host ) {
+		if ( empty( $host ) || '0' === (string) get_option( 'blog_public', '1' ) ) {
+			return false;
+		}
+		if ( in_array( wp_get_environment_type(), array( 'local', 'development', 'staging' ), true ) ) {
+			return false;
+		}
+		if ( in_array( $host, array( 'localhost', '127.0.0.1', '::1' ), true ) || false === strpos( $host, '.' ) ) {
+			return false;
+		}
+		if ( preg_match( '/\.(local|localhost|test|example|invalid)$/i', $host ) ) {
+			return false;
+		}
+
+		/**
+		 * Filter whether IndexNow pings are sent from this site.
+		 *
+		 * @param bool   $pingable Whether to ping.
+		 * @param string $host     Site host name.
+		 */
+		return (bool) apply_filters( 'naso_indexnow_pingable', true, $host );
 	}
 
 	/**
@@ -109,7 +134,7 @@ class IndexNow {
 		$key_location = home_url( '/' . $key . '.txt' );
 		$host         = wp_parse_url( home_url(), PHP_URL_HOST );
 
-		if ( empty( $host ) || in_array( $host, array( 'localhost', '127.0.0.1', '::1' ), true ) ) {
+		if ( ! self::is_pingable_environment( $host ) ) {
 			// Record local ping state without external call on localhost
 			update_option( 'naso_indexnow_last_ping', array(
 				'url'    => $url,

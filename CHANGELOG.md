@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-12-16
+
+### Security
+- Password-protected, private, and draft content can no longer be read through `?format=markdown`, `.md` URLs, or `/llms-full.txt`.
+- Users can no longer audit or export reports for posts they are not allowed to edit.
+
+### Fixed
+- Allowing an AI bot in `robots.txt` no longer re-opens `/wp-admin/` and other site-wide `Disallow` rules for that bot; rules are skipped when "Discourage search engines" is enabled.
+- Resolved a fatal error when the free and Pro versions were installed at the same time.
+- "Delete data on uninstall" no longer removes settings of other Nexura plugins.
+- The Markdown `Link` HTTP header is now properly sent.
+- Fixed duplicate `Product` schema alongside WooCommerce and placeholder SKU/price values.
+- Requesting a bulk PDF report in the free version no longer causes an error.
+
+### Changed
+- `llms.txt` is now grouped by post type (Pages, Posts, Products) and respects `noindex` from Yoast SEO, Rank Math, SEOPress, and The SEO Framework.
+- IndexNow is automatically skipped on staging, local, and non-public sites.
+- `Article` schema now includes the featured image and site logo; `FAQPage` schema is only output when a page has two or more questions.
+- The scan reminder now only appears on Nexura and content-list screens and can be dismissed permanently.
+- Added a dashboard warning when a static `llms.txt` file (for example from another plugin) overrides Nexura's.
+- Updated the AI model list for the Pro rewriter to current OpenAI, Claude, and Gemini models.
+- Consolidated duplicate "Upgrade" menu items into one.
+- Declared tested up to WordPress 7.2; CI now lints PHP 7.4 to 8.4.
+
+---
+
 ## [1.1.0] - 2026-11-15
 
 ### Added

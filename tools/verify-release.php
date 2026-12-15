@@ -156,7 +156,7 @@ if ( ! file_exists( $pro_zip ) ) {
 		$main_code = $zip->getFromName( 'nexura-ai-search-optimizer/nexura-ai-search-optimizer.php' );
 		$zip->close();
 
-		if ( strpos( $main_code, "'is_premium'          => true" ) !== false ) {
+		if ( preg_match( "/'is_premium'\s*=>\s*true/", (string) $main_code ) ) {
 			echo "   [PASS] Pro package correctly configured with is_premium => true.\n";
 		} else {
 			echo "   [FAIL] Pro package does not have is_premium => true flag.\n";
