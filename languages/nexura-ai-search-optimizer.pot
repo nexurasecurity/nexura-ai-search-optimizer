@@ -1507,7 +1507,7 @@ msgid "3. Select Model"
 msgstr ""
 
 #: pro/views/ai-agent-view.php
-msgid "Recommended: GPT-4o Mini or Claude 3.5 Sonnet for the highest citation rate and accuracy."
+msgid "Not sure? Keep the model marked as recommended. It balances quality and cost for most posts."
 msgstr ""
 
 #: pro/views/ai-agent-view.php
@@ -1555,7 +1555,7 @@ msgid "Instant Injection & Recalculation"
 msgstr ""
 
 #: pro/views/ai-agent-view.php
-msgid "Replaces the post content with optimal GEO structure and updates the badge to 85-95+ / 100 in real time."
+msgid "Saves the improved content to your post and recalculates the GEO score. Results depend on your content and the model."
 msgstr ""
 
 #: pro/views/ai-agent-view.php

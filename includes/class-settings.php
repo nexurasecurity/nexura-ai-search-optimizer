@@ -77,7 +77,7 @@ class Settings {
 			'geo_snippet_controls'     => 0,
 			'max_snippet_length'       => -1, // -1 = unrestricted
 
-			// IndexNow Instant Indexing (Bing, Copilot & ChatGPT Search)
+			// IndexNow Instant Indexing (Bing and other participating engines)
 			'indexnow_enabled'         => 1,
 			'indexnow_api_key'         => '',
 

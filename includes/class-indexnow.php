@@ -1,6 +1,6 @@
 <?php
 /**
- * IndexNow Instant Indexing Protocol for Bing, Microsoft Copilot & ChatGPT Search
+ * IndexNow Instant Indexing Protocol for Bing, Yandex, Naver, Seznam and other participating engines
  *
  * @package NexuraAISearch
  */

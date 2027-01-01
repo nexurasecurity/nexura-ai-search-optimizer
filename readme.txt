@@ -1,10 +1,10 @@
 === Nexura AI Search Optimizer – LLMs.txt, GEO Audit & AI Crawler Control ===
-Contributors: prokashsarker2026, nexurasecurity, freemius
+Contributors: nexurasecurity, freemius
 Tags: llms.txt, ai seo, geo, ai search, chatgpt
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,10 @@ Generate llms.txt, serve clean Markdown to AI agents, control AI crawlers in rob
 AI assistants such as ChatGPT Search, Perplexity, Claude and Google AI Overviews now answer many questions directly and link to the pages they quote. **Nexura AI Search Optimizer** helps your WordPress site become one of those cited sources, a practice called **Generative Engine Optimization (GEO)** or **AI SEO**.
 
 It sets up the technical basics in about a minute and then shows you, post by post, what to improve.
+
+**Watch the full video guide (6 minutes):**
+
+https://www.youtube.com/watch?v=Gi9wWtlEams
 
 **What it does, in the free version:**
 
@@ -120,6 +124,12 @@ Go to **AI Search Optimizer > Upgrade** in your dashboard, or use the [checkout 
 
 == Changelog ==
 
+= 1.2.1 =
+* Fixed: IndexNow texts in the dashboard and settings now name the search engines that take part in IndexNow.
+* Fixed (Pro): the "Apply to Post & Re-Score" button no longer shows before a rewrite is ready.
+* Improved (Pro): clearer AI Agent texts about API key storage, model choice and GEO scores.
+* Added: video guide on the plugin page.
+
 = 1.2.0 =
 * Security: password-protected, private and draft content can no longer be read through `?format=markdown`, `.md` URLs or `/llms-full.txt`.
 * Fixed: allowing an AI bot in robots.txt no longer re-opens `/wp-admin/` and other site-wide `Disallow` rules for that bot. Rules are skipped when "Discourage search engines" is on.
@@ -150,6 +160,9 @@ Go to **AI Search Optimizer > Upgrade** in your dashboard, or use the [checkout 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Small fixes: correct IndexNow information and a cleaner AI rewrite window in Pro.
 
 = 1.2.0 =
 Important privacy and robots.txt fixes: protected content is no longer exposed as Markdown, and allowing AI bots no longer opens /wp-admin/ to them. Update recommended.

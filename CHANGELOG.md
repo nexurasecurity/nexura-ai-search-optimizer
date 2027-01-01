@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.1] - 2027-01-01
+
+### Fixed
+- IndexNow texts in the dashboard and settings now name the search engines that take part in IndexNow.
+- (Pro) The "Apply to Post & Re-Score" button no longer shows before a rewrite is ready.
+
+### Changed
+- (Pro) Clearer AI Agent texts about API key storage, model choice, and GEO scores.
+
+### Added
+- Video guide on the plugin page (`https://www.youtube.com/watch?v=Gi9wWtlEams`).
+
+---
+
 ## [1.2.0] - 2026-12-16
 
 ### Security

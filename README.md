@@ -5,7 +5,7 @@
   <br><br>
   <img src="https://img.shields.io/badge/Requires_WP-6.0+-blue.svg?style=for-the-badge" alt="Requires WP 6.0+">
   <img src="https://img.shields.io/badge/Requires_PHP-7.4+-blue.svg?style=for-the-badge" alt="Requires PHP 7.4+">
-  <img src="https://img.shields.io/badge/Version-1.2.0-orange.svg?style=for-the-badge" alt="Version 1.2.0">
+  <img src="https://img.shields.io/badge/Version-1.2.1-orange.svg?style=for-the-badge" alt="Version 1.2.1">
   <img src="https://img.shields.io/badge/Tested_up_to-7.2-green.svg?style=for-the-badge" alt="Tested WP 7.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv2-blue.svg?style=for-the-badge" alt="License GPLv2"></a>
   <br>
@@ -22,6 +22,8 @@
 Whether you run a high-traffic blog, a WooCommerce online store, an agency, or a publishing site, Nexura AI Search Optimizer provides all the tools required for Generative Engine Optimization (GEO) — **completely free**.
 
 🔗 **[Download Free on WordPress.org](https://wordpress.org/plugins/nexura-ai-search-optimizer/)** | 🚀 **[Upgrade to Nexura Pro](https://checkout.freemius.com/plugin/42525/plan/73995/)** | 🌐 **[nexurasecurity.com](https://nexurasecurity.com)** | 📋 **[Changelog](CHANGELOG.md)**
+
+📺 **[Watch the Full Video Guide (6 Minutes)](https://www.youtube.com/watch?v=Gi9wWtlEams)**
 
 ---
 

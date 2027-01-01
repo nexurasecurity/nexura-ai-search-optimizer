@@ -65,7 +65,7 @@ $naso_settings = Settings::get_all();
 					<td>
 						<label for="naso_indexnow_enabled">
 							<input type="checkbox" id="naso_indexnow_enabled" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[indexnow_enabled]" value="1" <?php checked( 1, $naso_settings['indexnow_enabled'] ); ?> />
-							<strong><?php esc_html_e( 'Automatically ping IndexNow (Bing, Microsoft Copilot & ChatGPT Search) when content is published or AI-optimized', 'nexura-ai-search-optimizer' ); ?></strong>
+							<strong><?php esc_html_e( 'Automatically ping IndexNow (Bing, Yandex, Naver, Seznam and other participating search engines) when content is published or AI-optimized', 'nexura-ai-search-optimizer' ); ?></strong>
 						</label>
 						<p class="description" style="margin-top: 6px;">
 							<?php esc_html_e( 'Verification Key URL:', 'nexura-ai-search-optimizer' ); ?>

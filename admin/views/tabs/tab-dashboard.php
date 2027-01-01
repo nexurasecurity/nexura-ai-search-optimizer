@@ -205,7 +205,7 @@ $recent_posts = array_slice( $recent_posts, 0, 15 );
 				<?php endif; ?>
 				<li style="margin-bottom: 8px;">
 					<?php if ( $indexnow_active ) : ?>
-						<span style="color:#00a32a; font-weight:700;">✓</span> <strong><?php esc_html_e( 'IndexNow Protocol:', 'nexura-ai-search-optimizer' ); ?></strong> <?php esc_html_e( 'Active for Bing, Copilot & ChatGPT Search.', 'nexura-ai-search-optimizer' ); ?>
+						<span style="color:#00a32a; font-weight:700;">✓</span> <strong><?php esc_html_e( 'IndexNow Protocol:', 'nexura-ai-search-optimizer' ); ?></strong> <?php esc_html_e( 'Active for Bing, Yandex, Naver, Seznam and other participating engines.', 'nexura-ai-search-optimizer' ); ?>
 					<?php else : ?>
 						<span style="color:#dba617; font-weight:700;">⚠</span> <strong><?php esc_html_e( 'IndexNow Protocol:', 'nexura-ai-search-optimizer' ); ?></strong> <?php esc_html_e( 'Disabled in Advanced Settings.', 'nexura-ai-search-optimizer' ); ?>
 					<?php endif; ?>

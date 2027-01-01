@@ -4,7 +4,7 @@
  * Plugin Name:       Nexura AI Search Optimizer – LLMs.txt, GEO Audit & AI Crawler Control
  * Plugin URI:        https://wordpress.org/plugins/nexura-ai-search-optimizer/
  * Description:       Get your content found and cited by AI search: /llms.txt and /llms-full.txt generator, clean Markdown for AI agents, AI crawler controls in robots.txt, and on-page GEO audits.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nexura Security
@@ -81,7 +81,7 @@ if ( function_exists( 'naso_fs' ) ) {
         do_action( 'naso_fs_loaded' );
     }
     // Plugin constants.
-    define( 'NEXURA_AI_SEARCH_VERSION', '1.2.0' );
+    define( 'NEXURA_AI_SEARCH_VERSION', '1.2.1' );
     define( 'NEXURA_AI_SEARCH_FILE', __FILE__ );
     define( 'NEXURA_AI_SEARCH_DIR', plugin_dir_path( __FILE__ ) );
     define( 'NEXURA_AI_SEARCH_URL', plugin_dir_url( __FILE__ ) );

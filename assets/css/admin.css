@@ -1339,4 +1339,8 @@ th.column-naso_geo_score {
 	color: #d63638 !important;
 }
 
-
+/* Buttons use display:inline-flex !important, so honour the hidden state set by the modal script. */
+.naso-modal-footer button[style*="display: none"],
+.naso-modal-footer button[style*="display:none"] {
+	display: none !important;
+}
